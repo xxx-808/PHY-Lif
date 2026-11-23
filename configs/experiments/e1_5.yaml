@@ -1,0 +1,107 @@
+schema_version: physbelief-experiment-v1
+experiment_id: E1
+status: e1_5_protocol_v1_frozen
+dataset:
+  name: EgoPressure
+  adapter: egopressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+task:
+  kind: future_mean_load
+  history_frames: 16
+  horizon_frames: 9
+  window_frames: 9
+  unit: published_N
+input:
+  manifest: forecast
+  prediction_source: null
+  feature_cache: artifacts/E1/e1-protocol-v1/shared/feature_cache/dinov2_vits14_global
+  prefix_token_cache: artifacts/E1/e1-5-v1/shared/dinov2_vits14_prefix10_fp32
+  raw_rgb_root: ../Phy-data
+  encoder_config: configs/features/dinov2_vits14_global.yaml
+  references:
+    static_gaussian: artifacts/E1/e1-protocol-v1/models/static_rgb
+    gru_gaussian: artifacts/E1/e1-protocol-v1/models/temporal_gru
+    gru_gmm_k3: artifacts/E1/e1-4b-gmm-v1/models/temporal_gru_gmm_k3
+    time_only: artifacts/E1/e1-protocol-v1/models/time_only
+model:
+  interface: probabilistic_regressor
+  distribution: heteroscedastic_gaussian
+  minimum_standardized_scale: 0.001
+  adapted_gru:
+    encoder: dinov2_vits14
+    trainable_final_blocks: 2
+    train_final_norm: true
+    feature_dimension: 384
+    hidden_dimension: 256
+    layers: 2
+    dropout: 0.1
+    head_hidden_dimension: 128
+  temporal_transformer:
+    feature_dimension: 384
+    hidden_dimension: 256
+    layers: 2
+    attention_heads: 4
+    feedforward_dimension: 512
+    dropout: 0.1
+    head_hidden_dimension: 128
+  visual_rkn:
+    feature_dimension: 384
+    latent_dimension: 128
+    observation_hidden_dimension: 256
+    head_hidden_dimension: 128
+    dropout: 0.1
+    minimum_state_variance: 0.00001
+evaluation:
+  evaluator: probabilistic_regression
+  primary_metric: crps
+  point_prediction: median
+  intervals: [0.5, 0.8, 0.9]
+  aggregation: episode_macro_then_seed_mean_then_participant_fold_macro
+  load_groups: [exact_zero, positive_le_1N, above_1N]
+  paired_references: [static_gaussian, gru_gaussian, gru_gmm_k3, time_only]
+calibration:
+  method: none
+  rationale: raw_primary_after_e1_3_dispersion_failure
+  calibration_split_use: raw_diagnostic_only
+training:
+  optimizer: adamw
+  loss: gaussian_nll
+  target_standardization: train_only_mean_std
+  max_epochs: 25
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+  gradient_clip_norm: 1.0
+  weight_decay: 0.0001
+  mixed_precision: true
+  adapted_gru:
+    autocast_dtype: bfloat16
+    encoder_learning_rate: 0.00001
+    predictor_learning_rate: 0.0003
+    window_block_size: 1024
+    gradient_accumulation_blocks: 1
+    evaluation_encoder_batch_size: 128
+    decode_workers: 8
+    preprocess_workers: 8
+    dense_window_weighting: uniform
+  temporal_transformer:
+    autocast_dtype: bfloat16
+    batch_size: 512
+    learning_rate: 0.0003
+  visual_rkn:
+    autocast_dtype: bfloat16
+    batch_size: 512
+    learning_rate: 0.0003
+folds:
+  protocol: rotating_participant_independent_v1
+  train: train
+  validation: validation
+  calibration: calibration
+run:
+  seeds: [0, 1, 2]
+  artifact_root: artifacts/E1/e1-5-v1
+  resource_recording:
+    - elapsed_seconds
+    - peak_cuda_allocated_bytes
+    - peak_cuda_reserved_bytes
+    - encoded_frame_count
+    - optimizer_steps

@@ -1,0 +1,80 @@
+schema_version: physbelief-experiment-v1
+experiment_id: E1
+status: e1_mvit_v2_s_video_protocol_v1_frozen
+dataset:
+  name: EgoPressure
+  adapter: egopressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+task:
+  kind: future_mean_load
+  task_id: ref_h09_w09
+  history_frames: 16
+  horizon_frames: 9
+  window_frames: 9
+  unit: published_N
+input:
+  manifest: forecast
+  prediction_source: null
+  feature_cache: artifacts/E1/e1-mvit-v2-s-video-v1/shared/feature_cache/mvit_v2_s_k400_clip16_cls_fp32_v1
+  encoder_config: configs/features/mvit_v2_s_kinetics400_v1_video.yaml
+model:
+  interface: probabilistic_regressor
+  family: mvit_v2_s_video_gaussian
+  distribution: heteroscedastic_gaussian
+  target_standardization: train_only_mean_std
+  minimum_standardized_scale: 0.001
+  backbone:
+    name: torchvision_mvit_v2_s
+    weights: KINETICS400_V1
+    frozen: true
+    feature_dimension: 768
+    observed_frames: 16
+    feature: final_normalized_cls_token
+  visual:
+    video_pooled:
+      architecture_version: mvit_v2_s_cls_mlp_768x256x128_gaussian_v1
+      hidden_dimensions: [256, 128]
+      dropout: 0.1
+      trainable_parameter_count: 230018
+evaluation:
+  evaluator: probabilistic_regression
+  primary_metric: raw_episode_macro_crps
+  point_prediction: median
+  intervals: [0.5, 0.8, 0.9]
+  metrics: [crps, mae, mean_nll, coverage, interval_width, interval_score, mean_negative_mass]
+  aggregation: episode_then_seed_then_validation_participant_macro
+  support: natural
+calibration:
+  method: none
+  split: calibration
+  model_selection_access: forbidden
+training:
+  optimizer: adamw
+  scheduler: none
+  loss: constant_free_gaussian_nll
+  batch_size:
+    video_pooled: 512
+  learning_rate:
+    video_pooled: 0.0003
+  weight_decay: 0.0001
+  max_epochs: 25
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+  gradient_clip_norm: 1.0
+  checkpoint_metric: validation_raw_crps
+  dense_window_weighting: uniform
+  numerical_precision:
+    cuda_features: float16_autocast
+    target_metrics: float64
+folds:
+  protocol: rotating_participant_independent_v1
+  train: train
+  validation: validation
+  calibration: calibration
+run:
+  seeds: [0, 1, 2]
+  model_id_prefix: e1-mvit-v2-s
+  artifact_root: artifacts/E1/e1-mvit-v2-s-video-v1
+  provenance_schema: physbelief-run-provenance-v2
+  formal_training_allowed: true
+  protocol_frozen_before_training: true

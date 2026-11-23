@@ -1,0 +1,5 @@
+# Direct dependencies used by the validated Python 3.12.3 environment.
+numpy==2.4.6
+Pillow==10.2.0
+pyarrow==24.0.0
+PyYAML==6.0.1

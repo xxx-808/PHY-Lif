@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physbelief-bench"
+version = "0.3.1"
+description = "Extensible probabilistic physical-belief benchmark infrastructure"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "Pillow>=9",
+  "pyarrow>=12",
+  "PyYAML>=6",
+]
+
+[project.scripts]
+physbelief-e2-targets = "physbelief.data.e2_trajectory:main"
+physbelief-e2-trajectory = "physbelief.experiments.e2_trajectory:main"
+physbelief-e2-trajectory-eval = "physbelief.evaluation.e2_trajectory:main"
+physbelief-stage0 = "physbelief.data.stage0:main"
+physbelief-pre-e1-acceptance = "physbelief.data.acceptance:main"
+physbelief-feature-cache = "physbelief.vision.cli:main"
+physbelief-e1 = "physbelief.experiments.e1:main"
+physbelief-e1-gmm = "physbelief.experiments.e1_4b:main"
+physbelief-e1-5 = "physbelief.experiments.e1_5:main"
+physbelief-e1-release = "physbelief.experiments.e1_6:main"
+physbelief-e1-resnet50 = "physbelief.experiments.e1_resnet50:main"
+physbelief-e1-resnet50-release = "physbelief.evaluation.e1_resnet50:main"
+physbelief-e1-r2plus1d18-cache = "physbelief.vision.r2plus1d18_cache:main"
+physbelief-e1-r2plus1d18 = "physbelief.experiments.e1_r2plus1d18:main"
+physbelief-e1-r2plus1d18-release = "physbelief.evaluation.e1_r2plus1d18:main"
+physbelief-e1-tsm-resnet50-cache = "physbelief.vision.tsm_resnet50_cache:main"
+physbelief-e1-tsm-resnet50 = "physbelief.experiments.e1_tsm_resnet50:main"
+physbelief-e1-tsm-resnet50-release = "physbelief.evaluation.e1_tsm_resnet50:main"
+physbelief-e1-slowfast-r50-cache = "physbelief.vision.slowfast_r50_cache:main"
+physbelief-e1-slowfast-r50 = "physbelief.experiments.e1_slowfast_r50:main"
+physbelief-e1-slowfast-r50-release = "physbelief.evaluation.e1_slowfast_r50:main"
+physbelief-e1-mvit-v2-s-cache = "physbelief.vision.mvit_v2_s_cache:main"
+physbelief-e1-mvit-v2-s = "physbelief.experiments.e1_mvit_v2_s:main"
+physbelief-e1-mvit-v2-s-release = "physbelief.evaluation.e1_mvit_v2_s:main"
+physbelief-e1-videomae-cache = "physbelief.vision.videomae_cache:main"
+physbelief-e1-videomae = "physbelief.experiments.e1_videomae:main"
+physbelief-e1-videomae-release = "physbelief.evaluation.e1_videomae:main"
+physbelief-t1-audit = "physbelief.data.temporal_audit:main"
+physbelief-t1-protocol = "physbelief.data.t1_protocol:main"
+physbelief-t1-baseline-audit = "physbelief.evaluation.baseline_audit:main"
+physbelief-t1-remediate = "physbelief.evaluation.remediation:main"
+physbelief-t1-train = "physbelief.experiments.t1_2_1:main"
+physbelief-t1-readiness = "physbelief.evaluation.t1_readiness:main"
+physbelief-t1-nonvisual = "physbelief.evaluation.t1_nonvisual:main"
+physbelief-t1-visual = "physbelief.evaluation.t1_visual:main"
+physbelief-t1-visual-diagnostics = "physbelief.evaluation.t1_visual_diagnostics:main"
+physbelief-t1-gmm = "physbelief.experiments.t1_2_2a:main"
+physbelief-t1-gmm-eval = "physbelief.evaluation.t1_gmm:main"
+physbelief-t1-adapted = "physbelief.experiments.t1_2_2b:main"
+physbelief-t1-adapted-eval = "physbelief.evaluation.t1_adapted:main"
+physbelief-t1-dinov3-readiness = "physbelief.evaluation.t1_dinov3_readiness:main"
+physbelief-t1-dinov3 = "physbelief.experiments.t1_2_3b:main"
+physbelief-t1-dinov3-eval = "physbelief.evaluation.t1_dinov3:main"
+physbelief-t1-vjepa21-readiness = "physbelief.evaluation.t1_vjepa21_readiness:main"
+physbelief-t1-vjepa21-cache = "physbelief.evaluation.t1_vjepa21_cache:main"
+physbelief-t1-vjepa21 = "physbelief.experiments.t1_2_4b:main"
+physbelief-t1-vjepa21-eval = "physbelief.evaluation.t1_vjepa21:main"
+
+[project.optional-dependencies]
+videomae = [
+  "torch==2.11.0",
+  "torchvision==0.26.0",
+  "transformers==4.38.2",
+  "huggingface-hub==0.36.2",
+  "safetensors==0.4.5",
+]
+vision = [
+  "torch==2.11.0",
+  "torchvision==0.26.0",
+  "timm==0.4.5",
+  "einops==0.8.1",
+  "opencv-python-headless==4.10.0.84",
+]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+norecursedirs = ["artifacts", ".git", ".venv"]
+

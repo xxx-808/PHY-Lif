@@ -1,0 +1,101 @@
+schema_version: physbelief-t1-training-v1
+experiment_id: T1.2.1
+status: t1_2_1c_pilot_protocol_v1_frozen
+dataset:
+  name: EgoPressure
+  adapter: egopressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+task:
+  kind: future_aggregate_published_load
+  task_id: h18_w09
+  horizon_frames: 18
+  window_frames: 9
+  history_frames: 16
+  unit: published_N
+  protocol_version: t1-temporal-protocol-v2
+input:
+  manifest: t1_task
+  task_registry: artifacts/T1/t1-temporal-protocol-v2/task_registry.json
+  task_manifest: artifacts/T1/t1-temporal-protocol-v2/manifests/natural/h18_w09.parquet
+  common_support: artifacts/T1/t1-temporal-protocol-v2/manifests/common/h18_w09.parquet
+  support_policy:
+    train: natural
+    validation: natural
+    calibration: natural_isolated
+    cross_task_evaluation: common
+  feature_cache: artifacts/E1/e1-protocol-v1/shared/feature_cache/dinov2_vits14_global
+  encoder_config: configs/features/dinov2_vits14_global.yaml
+model:
+  interface: probabilistic_regressor
+  distribution: heteroscedastic_gaussian
+  target_standardization: per_task_fold_train_only_mean_std
+  minimum_standardized_scale: 0.001
+  baselines:
+    prior:
+      architecture_version: gaussian_prior_episode_balanced_v1
+      episode_balanced: true
+    time_only:
+      architecture_version: causal_time_mlp_8x32x32_gaussian_v1
+      hidden_dimensions: [32, 32]
+      elapsed_periods_frames: [30, 90, 300]
+  visual:
+    static_rgb:
+      architecture_version: dinov2_cls_mlp_384x256x128_gaussian_v1
+      hidden_dimensions: [256, 128]
+      dropout: 0.1
+    temporal_gru:
+      architecture_version: dinov2_cls_gru2_h256_gaussian_v1
+      hidden_dimension: 256
+      layers: 2
+      dropout: 0.1
+      head_hidden_dimension: 128
+evaluation:
+  evaluator: probabilistic_regression
+  primary_metric: raw_episode_macro_crps
+  point_prediction: median
+  intervals: [0.5, 0.8, 0.9]
+  aggregation: episode_then_seed_then_validation_participant_macro
+  natural_support_role: within_task_primary
+  common_support_role: cross_task_sensitivity_only
+calibration:
+  method: none
+  split: calibration
+  model_selection_access: forbidden
+  historical_dispersion_scaling: disabled
+training:
+  optimizer: adamw
+  scheduler: none
+  loss: constant_free_gaussian_nll
+  batch_size:
+    time_only: 4096
+    static_rgb: 2048
+    temporal_gru: 512
+  learning_rate:
+    time_only: 0.001
+    static_rgb: 0.001
+    temporal_gru: 0.0003
+  weight_decay: 0.0001
+  max_epochs: 25
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+  gradient_clip_norm: 1.0
+  checkpoint_metric: validation_raw_crps
+  numerical_precision:
+    cpu: float32
+    cuda_features: float16_autocast
+    target_metrics: float64
+  deterministic:
+    cudnn_benchmark: false
+    cudnn_deterministic: true
+folds:
+  protocol: rotating_participant_independent_v1
+  train: train
+  validation: validation
+  calibration: calibration
+run:
+  seeds: [0, 1, 2]
+  model_id_prefix: t1-visual-pilot-h18-w09
+  artifact_root: artifacts/T1/t1-2-1c-pilot-v1/h18_w09
+  provenance_schema: physbelief-run-provenance-v2
+  formal_training_allowed: true
+  pilot: true

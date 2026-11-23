@@ -1,0 +1,7 @@
+torch==2.11.0
+torchvision==0.26.0
+timm==0.4.5
+einops==0.8.1
+opencv-python-headless==4.10.0.84
+# decord is part of the full official repository environment but is not used:
+# PhysBelief decodes immutable JPEG frames through Stage0Dataset/Pillow.

@@ -1,0 +1,79 @@
+schema_version: physbelief-experiment-v1
+experiment_id: E1
+status: e1_resnet50_static_protocol_v1_frozen
+dataset:
+  name: EgoPressure
+  adapter: egopressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+task:
+  kind: future_mean_load
+  task_id: ref_h09_w09
+  history_frames: 16
+  horizon_frames: 9
+  window_frames: 9
+  unit: published_N
+input:
+  manifest: forecast
+  prediction_source: null
+  feature_cache: artifacts/E1/e1-resnet50-static-v1/shared/feature_cache/resnet50_imagenet1k_v2_gap_fp32_v1
+  encoder_config: configs/features/resnet50_imagenet1k_v2_global.yaml
+model:
+  interface: probabilistic_regressor
+  family: resnet50_static_rgb_gaussian
+  distribution: heteroscedastic_gaussian
+  target_standardization: train_only_mean_std
+  minimum_standardized_scale: 0.001
+  backbone:
+    name: torchvision_resnet50
+    weights: IMAGENET1K_V2
+    frozen: true
+    feature_dimension: 2048
+  visual:
+    static_rgb:
+      architecture_version: resnet50_gap_mlp_2048x256x128_gaussian_v1
+      hidden_dimensions: [256, 128]
+      dropout: 0.1
+      trainable_parameter_count: 557698
+evaluation:
+  evaluator: probabilistic_regression
+  primary_metric: raw_episode_macro_crps
+  point_prediction: median
+  intervals: [0.5, 0.8, 0.9]
+  metrics: [crps, mae, mean_nll, coverage, interval_width, interval_score, mean_negative_mass]
+  aggregation: episode_then_seed_then_validation_participant_macro
+  support: natural
+calibration:
+  method: none
+  split: calibration
+  model_selection_access: forbidden
+training:
+  optimizer: adamw
+  scheduler: none
+  loss: constant_free_gaussian_nll
+  batch_size:
+    static_rgb: 2048
+  learning_rate:
+    static_rgb: 0.001
+  weight_decay: 0.0001
+  max_epochs: 25
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+  gradient_clip_norm: 1.0
+  checkpoint_metric: validation_raw_crps
+  dense_window_weighting: uniform
+  numerical_precision:
+    cuda_features: float16_autocast
+    target_metrics: float64
+folds:
+  protocol: rotating_participant_independent_v1
+  train: train
+  validation: validation
+  calibration: calibration
+run:
+  seeds: [0, 1, 2]
+  model_id_prefix: e1-resnet50
+  artifact_root: artifacts/E1/e1-resnet50-static-v1
+  provenance_schema: physbelief-run-provenance-v2
+  formal_training_allowed: true
+  protocol_frozen_before_training: true
+

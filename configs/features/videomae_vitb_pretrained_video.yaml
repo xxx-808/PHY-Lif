@@ -1,0 +1,58 @@
+schema_version: physbelief-feature-cache-v1
+paths:
+  project_root: ../..
+  raw_data_root: ../Phy-data
+  cache_root: artifacts/E1/e1-videomae-vitb-video-v1/shared/feature_cache/videomae_vitb_k400_clip16_mean_fp32_v1
+encoder:
+  name: huggingface_videomae_vitb_pretrained_k400_1600ep
+  source_repository: https://huggingface.co/MCG-NJU/videomae-base
+  source_revision: dc740ceda42fce44faed2ea03c6d447db72f6af9
+  source_version: transformers-4.38.2
+  source_files_sha256:
+    models/videomae/modeling_videomae.py: 61ef7c949186b6390b4d154378972554139537fe27e294636efc9f3e85aa0ba9
+    models/videomae/image_processing_videomae.py: f279dc6b8fecfcf8c31e1e5d95fb00734cb9ec94d68e966a6431c0d60bd2baa6
+    image_transforms.py: 020e1818dde02871f5d19f1a70da4fc6c8d5e37732bfd024e6edc2c174dba193
+    image_processing_utils.py: 56a0585adda01e7615d367e44529888eec29cd840da913b586eb5c14f414aef0
+  weights_source: https://huggingface.co/MCG-NJU/videomae-base/resolve/dc740ceda42fce44faed2ea03c6d447db72f6af9/model.safetensors
+  weights_path: artifacts/E1/shared/encoders/videomae_vitb/weights/model.safetensors
+  weights_sha256: bc053ca2840a038b1068269a4eec06ca569689e9a1ed9376a5b2b8a111be5290
+  model_files_sha256:
+    config.json: 5fbedfea3706bd9fe6c0dc706beeb501ae72e4954703e03bebe3406f046f8212
+    preprocessor_config.json: c3aa722f22a7ff0d234d407862025fe47672f74f46f92c91f757f7a7354107c2
+  feature_strategy: mean_all_final_encoder_tokens_unmasked
+  feature_dim: 768
+  frames: 16
+  device: cuda
+  batch_autocast: true
+  pretraining_dataset: Kinetics-400 self-supervised 1600 epochs
+  license_id: cc-by-nc-4.0
+  preprocessing:
+    color: RGB
+    input_layout: B,T,C,H,W
+    resize_shorter_edge: 224
+    center_crop:
+    - 224
+    - 224
+    interpolation: PIL bilinear
+    rescale_factor: 0.00392156862745098
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+cache:
+  cache_id: videomae_vitb_k400_clip16_mean_fp32_v1
+  feature_dtype: float32
+  batch_size: 8
+  decode_workers: 4
+  one_file_per_sequence: true
+  atomic_sequence_writes: true
+  immutable_after_release: true
+direct_cache_tolerances:
+  minimum_cosine_similarity: 0.99999
+  maximum_relative_l2: 0.005
+  maximum_absolute_error: 0.02
+  maximum_mean_absolute_error: 0.005

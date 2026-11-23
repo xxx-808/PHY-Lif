@@ -1,0 +1,60 @@
+schema_version: physbelief-feature-cache-v1
+
+paths:
+  project_root: ../..
+  raw_data_root: ../Phy-data
+  preprocessed_root: 01_preprocessed
+  cache_root: artifacts/T1/shared/feature_cache/dinov3_vits16_lvd1689m_cls_fp32_v1
+
+dataset:
+  name: EgoPressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+
+encoder:
+  name: dinov3_vits16
+  source_repository: https://github.com/facebookresearch/dinov3.git
+  source_revision: 6876159a11b4df116f30f667f8c9888617df0751
+  source_dir: artifacts/T1/shared/encoders/dinov3_vits16/source
+  weights_source: official_meta_or_huggingface_license_gated_access_required
+  weights_path: artifacts/T1/shared/encoders/dinov3_vits16/weights/dinov3_vits16_pretrain_lvd1689m.pth
+  weights_sha256: 08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d
+  license_id: DINOv3 License (2025-08-19)
+  pretraining_dataset: LVD-1689M
+  feature_strategy: official_forward_features_x_norm_clstoken
+  feature_dim: 384
+  patch_size: 16
+  storage_tokens: 4
+  device: cuda
+  batch_autocast: true
+  resize_size: 256
+  preprocessing:
+    version: dinov3-lvd-square256-imagenet-v1
+    color_space: RGB
+    resize: [256, 256]
+    resize_interpolation: torchvision_v2_default_bilinear
+    antialias: true
+    crop: null
+    input_scale: uint8_to_float32_div_255
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    output: forward_features.x_norm_clstoken
+    storage_tokens_excluded: true
+
+cache:
+  status: ready_immutable
+  feature_dtype: float32
+  batch_size: 64
+  decode_workers: 8
+  one_file_per_sequence: true
+  one_canonical_feature_per_source_frame: true
+  atomic_sequence_writes: true
+  immutable_after_release: true
+  partial_cache_publish_forbidden: true
+  fp32_acceptance:
+    exact_tensor_equality_required: true
+  fp16_candidate_acceptance:
+    status: deferred_until_fp32_cache_exists
+    cosine_min: 0.99999
+    relative_l2_max: 0.005
+    max_absolute_error_max: 0.02
+    mean_absolute_error_max: 0.005

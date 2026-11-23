@@ -1,0 +1,20 @@
+# Direct versions observed in the Python 3.12.3 E2 validation environment.
+# This is an environment record, not a complete transitive lockfile.
+# Install a platform-compatible torch/torchvision pair separately first;
+# the validated server used the CUDA 12.8 (+cu128) builds.
+numpy==2.5.2
+pandas==3.0.3
+scipy==1.18.1
+pyarrow==24.0.0
+Pillow==12.3.0
+PyYAML==6.0.1
+torch==2.11.0
+torchvision==0.26.0
+pytest==9.1.1
+ruff==0.16.5
+transformers==4.38.2
+huggingface-hub==0.36.2
+safetensors==0.4.5
+timm==0.4.5
+einops==0.8.1
+opencv-python-headless==4.10.0.84

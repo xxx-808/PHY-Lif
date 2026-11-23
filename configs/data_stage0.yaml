@@ -1,0 +1,45 @@
+version: physbelief-stage0-v1
+
+paths:
+  raw_data_root: ../Phy-data
+  preprocessed_root: 01_preprocessed
+  samples_root: 02_benchmark_samples
+
+source:
+  dataset: EgoPressure
+  official_revision: cea37de99be44078f0e4b9796fd6f614d9110dc2
+  expected_participants: 7
+  expected_sequences: 434
+
+force:
+  storage_unit: raw_sensel_counts
+  grid_rows: 105
+  grid_cols: 185
+  counts_per_newton: 1736.0
+  conversion_version: egopressure_counts_sum_div_1736_v1
+
+observation:
+  history_frames: 16
+
+target:
+  type: future_mean_load
+  # The final target frame is cutoff + horizon_frames. The window ends there.
+  horizon_frames: 9
+  window_frames: 9
+  unit: published_N
+
+revision:
+  early_to_intermediate_frames: 4
+  intermediate_to_full_frames: 4
+  stride_frames: 4
+
+splits:
+  protocol: rotating_participant_independent_v1
+  validation_offset: 1
+
+validation:
+  jpeg_samples_per_sequence: 1
+  expected_ego_width: 1920
+  expected_ego_height: 1080
+  verify_all_force_payloads: true
+

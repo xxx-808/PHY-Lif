@@ -1,0 +1,36 @@
+schema_version: physbelief-feature-encoder-v1
+encoder:
+  name: official_mit_tsm_resnet50
+  source_repository: https://github.com/mit-han-lab/temporal-shift-module
+  source_revision: 1f6a834b02120441d99fa706b7a13ccc5293c6fa
+  source_files_sha256:
+    ops/temporal_shift.py: 90dfd7f97e82e31dd9f4044960061ecaadfca3ba939c6e49ee6d326c8cc718ea
+    ops/models.py: ed2637f88024f29df3fda87fc8f7f2877877ccf5da86dd1465f310fd72207446
+    ops/basic_ops.py: 3a0f3c4ff1eb7d3cebc8810b9239d2242bd548234c529ad46b2f32e9033839b4
+  weights_source: https://hanlab18.mit.edu/projects/tsm/models/TSM_kinetics_RGB_resnet50_shift8_blockres_avg_segment16_e50.pth
+  weights_path: artifacts/E1/shared/encoders/tsm_resnet50/weights/TSM_kinetics_RGB_resnet50_shift8_blockres_avg_segment16_e50.pth
+  weights_sha256: fb1f718819b94efc2dd71125e76b7ce64c529bc15eafbe81fc091ab1faef16c7
+  frames: 16
+  modality: RGB
+  shift_division: 8
+  shift_placement: blockres
+  shift_direction: bidirectional_offline
+  temporal_pool: false
+  non_local: false
+  consensus: average
+  device: cuda
+  batch_autocast: false
+preprocessing:
+  color: RGB
+  resize_short_side: 256
+  resize_interpolation: bilinear
+  resize_antialias: true
+  center_crop: [224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  clip_spatial_transform: deterministic_shared
+output:
+  selection: per_frame_spatial_pool_then_average_consensus
+  dimension: 2048
+  dtype: float32
+

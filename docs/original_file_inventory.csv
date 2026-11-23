@@ -1,0 +1,489 @@
+original_path,classification,release_status,reason
+.github/workflows/tests.yml,NON-CORE,excluded,Historical workflow excluded pending separate review
+.gitignore,SUPPORTING,retained_modified,Original documentation or ignore rules replaced by release-specific guidance
+DATA_RESEARCH.md,SUPPORTING,excluded,Original documentation or ignore rules replaced by release-specific guidance
+README.md,SUPPORTING,retained_modified,Original documentation or ignore rules replaced by release-specific guidance
+configs/data_stage0.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_4b_gmm.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/e1_5.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/e1_6.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_mvit_v2_s_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_r2plus1d18_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_resnet50_static.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_slowfast_r50_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_tsm_resnet50_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e1_videomae_vitb_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e2.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e2_formal.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e2_trajectory.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e3.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e4.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e5.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/e6.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_0_temporal_audit.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/h09_w01.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/h09_w03.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/h18_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/h30_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/pilot_h18_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/pilot_visual_h18_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_1/ref_h09_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_2/h09_w01.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2/h09_w03.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2/h18_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2/h30_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2/pilot_h18_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2b/h09_w01.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2b/h09_w03.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2b/h18_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2b/h30_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_2b/pilot_h18_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3/h09_w01.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3/h09_w03.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3/h18_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3/h30_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3/ref_h09_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3b/h09_w01.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3b/h09_w03.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3b/h18_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3b/h30_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3b/pilot_ref_h09_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_3b/ref_h09_w09.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/experiments/t1_2_4/vjepa21_readiness.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_4b/h09_w01.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_4b/h09_w03.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_4b/h18_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_4b/h30_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_2_4b/ref_h09_w09.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/experiments/t1_temporal_protocol_v2.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/dinov2_vits14_global.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/dinov3_vits16_global.yaml,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+configs/features/e2_frozen_e1_registry.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/mvit_v2_s_kinetics400_v1_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/r2plus1d18_kinetics400_v1_video.yaml,SUPPORTING,retained_modified,"Configuration, verification, numerical audit or environment record"
+configs/features/resnet50_imagenet1k_v2_global.yaml,SUPPORTING,retained_modified,"Configuration, verification, numerical audit or environment record"
+configs/features/slowfast_r50_kinetics400_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/tsm_resnet50_kinetics400_segment16.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/videomae_vitb_pretrained_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+configs/features/vjepa21_vitb16_384_video.yaml,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+docs/architecture.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_2_feature_cache.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/e1_3_trust_audit.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_3_visual_models.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_4b_gmm.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_5_0_protocol_and_pilot.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_5_handoff.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_5a_visual_adaptation.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_5b_transformer.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_5c_visual_rkn.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_development_plan.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_handoff.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/e1_mvit_v2_s_video.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/e1_progress.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/e1_protocol.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/e1_r2plus1d18_video.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/e1_resnet50_static.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/e1_slowfast_r50_video.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/e1_tsm_resnet50_video.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/e1_videomae_vitb_video.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/e2_trajectory_benchmark.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/e2_trajectory_integration.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/pre_e1_interface_acceptance.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/repository_migration.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/stage0_data_handoff.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/t1/t1_2_1a_training_readiness.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_1b_nonvisual_baselines.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_1c_numerical_diagnostics.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_1c_visual_baselines.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_2a_gmm_multiscale.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_2b_adapted_multiscale.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_3a_dinov3_readiness.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_3b_dinov3_forecasting.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_4a_vjepa21_readiness.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/t1/t1_2_4b0_vjepa21_cache.md,SUPPORTING,retained_modified,"Relevant retained research, protocol or audit document"
+docs/t1/t1_2_4b_vjepa21_forecasting.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/t1/t1_2_5_consolidation.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_2_5_crps_audit.md,SUPPORTING,retained_unchanged,"Relevant retained research, protocol or audit document"
+docs/t1/t1_baseline_implementation_audit.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_baseline_reproducibility_remediation.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_protocol_v2.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+docs/t1/t1_temporal_audit.md,NON-CORE,excluded,Historical report excluded from compact copy; original retained
+pyproject.toml,SUPPORTING,retained_unchanged,Package metadata and existing console entry points
+requirements/e1-mvit-v2-s-validated.txt,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+requirements/e1-slowfast-r50-validated.txt,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+requirements/e1-validated.txt,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+requirements/e1-videomae-validated.txt,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+requirements/t1-remediation-validated.txt,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+requirements/t1-vjepa21-validated.txt,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+requirements/validated.txt,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+scripts/__pycache__/build_t1_2_5.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+scripts/__pycache__/check_e1_videomae.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+scripts/__pycache__/check_e2_formal_readiness.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+scripts/__pycache__/freeze_e2_protocol.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+scripts/audit_e2_infrastructure.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+scripts/build_t1_2_2b_release.py,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+scripts/build_t1_2_5.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+scripts/check_e1_videomae.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+scripts/check_e2_formal_readiness.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+scripts/freeze_e2_protocol.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+src/physbelief/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/acceptance.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/common.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/dataset.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/e2_trajectory.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/forecast_samples.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/indexing.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/load_labels.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/revision_chains.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/splits.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/stage0.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/t1_protocol.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/t1_training.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/temporal_audit.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/__pycache__/validation.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/data/acceptance.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/common.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/dataset.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/e2_trajectory.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/forecast_samples.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/indexing.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/load_labels.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/revision_chains.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/splits.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/stage0.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/t1_protocol.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/t1_training.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/temporal_audit.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/data/validation.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/datasets/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/datasets/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/datasets/__pycache__/base.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/datasets/__pycache__/egopressure.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/datasets/base.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/datasets/egopressure.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/base.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/baseline_audit.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_4b.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_5.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_mvit_v2_s.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_r2plus1d18.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_release.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_resnet50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_runs.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_slowfast_r50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_trust.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_tsm_resnet50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e1_videomae.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e2_benchmark.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/e2_trajectory.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/prediction_index.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/regression.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/remediation.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_2_5_crps.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_adapted.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_dinov3.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_dinov3_readiness.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_gmm.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_nonvisual.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_readiness.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_visual.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_visual_diagnostics.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_vjepa21.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_vjepa21_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/t1_vjepa21_readiness.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/__pycache__/trajectory.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/evaluation/base.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/baseline_audit.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_4b.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_5.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/evaluation/e1_mvit_v2_s.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_r2plus1d18.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_release.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_resnet50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_runs.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_slowfast_r50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_trust.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_tsm_resnet50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e1_videomae.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e2_benchmark.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/e2_trajectory.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/prediction_index.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/regression.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/remediation.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/evaluation/t1_2_5_crps.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_adapted.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/evaluation/t1_dinov3.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/evaluation/t1_dinov3_readiness.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/evaluation/t1_gmm.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/evaluation/t1_nonvisual.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_readiness.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_visual.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_visual_diagnostics.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_vjepa21.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_vjepa21_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/t1_vjepa21_readiness.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/evaluation/trajectory.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_4b.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_5.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_6.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_mvit_v2_s.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_r2plus1d18.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_resnet50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_slowfast_r50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_tsm_resnet50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e1_videomae.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e2_benchmark.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/e2_trajectory.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/protocols.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/provenance.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/run_record.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/t1_2_1.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/t1_2_2a.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/t1_2_2b.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/t1_2_3b.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/__pycache__/t1_2_4b.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/experiments/e1.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_4b.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_5.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/experiments/e1_6.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_mvit_v2_s.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_r2plus1d18.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_resnet50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_slowfast_r50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_tsm_resnet50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e1_videomae.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e2_benchmark.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/e2_trajectory.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/protocols.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/provenance.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/run_record.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/t1_2_1.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/experiments/t1_2_2a.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/experiments/t1_2_2b.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/experiments/t1_2_3b.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/experiments/t1_2_4b.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/models/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/models/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/models/__pycache__/base.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/models/__pycache__/baselines.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/models/__pycache__/distributions.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/models/__pycache__/trajectory.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/models/__pycache__/visual.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/models/base.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/models/baselines.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/models/distributions.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/models/trajectory.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/models/visual.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/tasks/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/tasks/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/tasks/__pycache__/base.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/tasks/__pycache__/load_forecast.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/tasks/__pycache__/revision.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/tasks/base.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/tasks/load_forecast.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/tasks/revision.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/batches.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/calibration.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/contracts.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e1_adapted.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e1_adapted_prefix.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e1_baselines.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e1_gmm.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e1_temporal.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e1_visual.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/e2_trajectory.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/forecast_data.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/prefix_forecast.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/raw_forecast.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/__pycache__/trajectory_data.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/training/batches.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/calibration.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/contracts.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/e1_adapted.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/training/e1_adapted_prefix.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/training/e1_baselines.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/e1_gmm.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/training/e1_temporal.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/e1_visual.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/e2_trajectory.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/forecast_data.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/prefix_forecast.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/raw_forecast.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/training/trajectory_data.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/__init__.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/adaptation.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/adaptation_validation.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/base.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/cli.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/dinov2.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/dinov3.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/mvit_v2_s.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/mvit_v2_s_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/prefix_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/r2plus1d18.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/r2plus1d18_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/resnet50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/slowfast_r50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/slowfast_r50_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/tsm_resnet50.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/tsm_resnet50_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/validation.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/videomae.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/videomae_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/vjepa21.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/__pycache__/vjepa21_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief/vision/adaptation.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/adaptation_validation.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/base.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/cli.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/dinov2.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/dinov3.py,UNCERTAIN,retained_unchanged,Historical/compatibility module retained pending dependency and scientific review
+src/physbelief/vision/mvit_v2_s.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/mvit_v2_s_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/prefix_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/r2plus1d18.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/r2plus1d18_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/resnet50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/slowfast_r50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/slowfast_r50_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/tsm_resnet50.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/tsm_resnet50_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/validation.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/videomae.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/videomae_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/vjepa21.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief/vision/vjepa21_cache.py,CORE,retained_unchanged,Implementation or compatibility dependency retained for execution or audit
+src/physbelief_bench.egg-info/PKG-INFO,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief_bench.egg-info/SOURCES.txt,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief_bench.egg-info/dependency_links.txt,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief_bench.egg-info/entry_points.txt,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief_bench.egg-info/requires.txt,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+src/physbelief_bench.egg-info/top_level.txt,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/__init__.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/__pycache__/test_architecture.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/__pycache__/test_architecture.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/__pycache__/test_e2_trajectory.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__init__.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/helpers.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_indexing.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_indexing.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_interfaces.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_interfaces.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_load_labels.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_load_labels.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_real_smoke.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_real_smoke.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_samples.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_samples.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_splits.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_splits.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_t1_protocol.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_t1_protocol.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_temporal_audit.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_temporal_audit.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_validation.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/__pycache__/test_validation.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/data/helpers.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_indexing.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_interfaces.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_load_labels.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_real_smoke.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_samples.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_splits.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_t1_protocol.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_temporal_audit.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/data/test_validation.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/__init__.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_baseline_implementation_audit.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_baseline_implementation_audit.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_e1_release.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_e1_release.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_e1_trust.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_e1_trust.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_probabilistic.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_probabilistic.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_t1_2_5_crps.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_t1_gmm_release.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_t1_visual_diagnostics.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_t1_visual_release.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/__pycache__/test_t1_vjepa21_release.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/evaluation/test_baseline_implementation_audit.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_e1_release.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_e1_trust.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_probabilistic.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_t1_2_5_crps.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_t1_gmm_release.py,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+tests/evaluation/test_t1_visual_diagnostics.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_t1_visual_release.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/evaluation/test_t1_vjepa21_release.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/experiments/__init__.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/experiments/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/experiments/__pycache__/test_run_provenance.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/experiments/__pycache__/test_run_provenance.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/experiments/test_run_provenance.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/test_architecture.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/test_e2_trajectory.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/training/__init__.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/training/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_baselines.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_baselines.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_batches.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_batches.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_t1_2_2a_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_t1_2_2b_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_t1_2_3b_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_t1_2_4b_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_t1_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_visual.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/__pycache__/test_visual.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/training/test_baselines.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/training/test_batches.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/training/test_t1_2_2a_readiness.py,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+tests/training/test_t1_2_2b_readiness.py,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+tests/training/test_t1_2_3b_readiness.py,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+tests/training/test_t1_2_4b_readiness.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/training/test_t1_readiness.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/training/test_visual.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/__init__.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/__pycache__/__init__.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_dinov3_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_dinov3_readiness.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_feature_cache.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_feature_cache.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_mvit_v2_s_baseline.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_r2plus1d18_baseline.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_resnet50_baseline.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_slowfast_r50_baseline.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_slowfast_r50_baseline.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_tsm_resnet50_baseline.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_videomae_baseline.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_vjepa21_cache.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_vjepa21_readiness.cpython-312-pytest-9.1.1.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/__pycache__/test_vjepa21_readiness.cpython-312.pyc,GENERATED/PRIVATE,excluded,Python cache or generated distribution metadata
+tests/vision/test_dinov3_readiness.py,UNCERTAIN,retained_unchanged,"Legacy configuration, test or audit retained until dependency review"
+tests/vision/test_feature_cache.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_mvit_v2_s_baseline.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_r2plus1d18_baseline.py,SUPPORTING,retained_modified,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_resnet50_baseline.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_slowfast_r50_baseline.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_tsm_resnet50_baseline.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_videomae_baseline.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_vjepa21_cache.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"
+tests/vision/test_vjepa21_readiness.py,SUPPORTING,retained_unchanged,"Configuration, verification, numerical audit or environment record"

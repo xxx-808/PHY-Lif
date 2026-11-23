@@ -1,0 +1,34 @@
+schema_version: physbelief-feature-cache-v1
+
+paths:
+  project_root: ../..
+  raw_data_root: ../Phy-data
+  cache_root: artifacts/E1/e1-mvit-v2-s-video-v1/shared/feature_cache/mvit_v2_s_k400_clip16_cls_fp32_v1
+
+encoder:
+  name: torchvision_mvit_v2_s_kinetics400_v1
+  source_repository: https://github.com/pytorch/vision
+  source_revision: torchvision-0.26.0
+  source_files_sha256:
+    models/video/mvit.py: 76ca465f2be0bb7ff914ca434264ceb6736402856d164e5810491d5ba77d4210
+    transforms/_presets.py: 5e5a7b80b2e73d00a3a7c798ef0f6e44ab90295eb02ecef5659308bc28219670
+  weights_source: https://download.pytorch.org/models/mvit_v2_s-ae3be167.pth
+  weights_path: artifacts/E1/shared/encoders/mvit_v2_s/weights/mvit_v2_s-ae3be167.pth
+  weights_sha256: ae3be16733081f6d1cd40e4ab980ca23d6df6dc6486d15ada05a5e8ab8c9b975
+  weights_enum: MViT_V2_S_Weights.KINETICS400_V1
+  pretraining_dataset: Kinetics-400
+  feature_strategy: final_normalized_cls_token_before_classifier
+  feature_dim: 768
+  frames: 16
+  device: cuda
+  batch_autocast: true
+
+cache:
+  cache_id: mvit_v2_s_k400_clip16_cls_fp32_v1
+  feature_dtype: float32
+  batch_size: 4
+  decode_workers: 4
+  one_file_per_sequence: true
+  atomic_sequence_writes: true
+  resume_completed_sequences: true
+  immutable_after_release: true

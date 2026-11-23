@@ -1,0 +1,44 @@
+schema_version: physbelief-t1-temporal-audit-v1
+audit_id: t1-temporal-task-audit-v1
+dataset:
+  name: EgoPressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+  label_source: 01_preprocessed/labels
+  frame_index_source: 01_preprocessed/frames
+  fold_source: 02_benchmark_samples/splits.json
+  reference_manifest: 02_benchmark_samples/forecast_manifest.parquet
+  label_conversion: egopressure_counts_sum_div_1736_v1
+  counts_per_newton: 1736.0
+observation:
+  history_frames: 16
+  require_contiguous_rgb_and_joint_valid_frames: true
+  require_target_within_same_contiguous_valid_segment: true
+tasks:
+  - {task_id: ref_h09_w09, horizon_frames: 9, window_frames: 9}
+  - {task_id: h18_w09, horizon_frames: 18, window_frames: 9}
+  - {task_id: h30_w09, horizon_frames: 30, window_frames: 9}
+  - {task_id: h09_w01, horizon_frames: 9, window_frames: 1}
+  - {task_id: h09_w03, horizon_frames: 9, window_frames: 3}
+analysis:
+  autocorrelation_lags_frames: [1, 3, 6, 9, 18, 30]
+  variability_window_lengths_frames: [3, 9, 18, 30]
+  meaningful_range_thresholds_N: [0.01, 0.05, 0.1]
+  similar_mean_tolerance_N: 0.1
+  trajectory_example_count: 20
+feasibility_criteria_proposed_for_T1_0:
+  supported:
+    min_reference_cutoff_retention: 0.90
+    min_participants: 7
+    min_reference_episode_retention: 0.90
+    min_common_support_retention: 0.90
+    objective_validity_failures: 0
+  limited:
+    min_reference_cutoff_retention: 0.50
+    min_participants: 6
+    min_reference_episode_retention: 0.75
+    objective_validity_failures: 0
+  unsupported:
+    rule: "Any objective temporal/label validity failure, fewer than six participants, or failure to meet limited thresholds."
+  note: "These thresholds are proposed for this feasibility audit; they were not part of the frozen Stage 0 or E1 protocol."
+output:
+  artifact_root: artifacts/T1/temporal-task-audit-v1

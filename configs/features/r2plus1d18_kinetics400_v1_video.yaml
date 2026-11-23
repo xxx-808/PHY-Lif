@@ -1,0 +1,31 @@
+schema_version: physbelief-feature-cache-v1
+
+paths:
+  project_root: ../..
+  raw_data_root: ../Phy-data
+  cache_root: artifacts/E1/e1-r2plus1d18-video-v1/shared/feature_cache/r2plus1d18_k400_clip16_gap_fp32_v1
+
+encoder:
+  name: torchvision_r2plus1d18_kinetics400_v1
+  source_repository: https://github.com/pytorch/vision
+  source_revision: torchvision-0.26.0
+  weights_source: https://download.pytorch.org/models/r2plus1d_18-91a641e6.pth
+  weights_path: artifacts/external/weights/r2plus1d_18-91a641e6.pth
+  weights_sha256: 91a641e6c2ab531d1aca5f4321b4d802ec5c3babc15df855cdb6e39c6a1107c8
+  weights_enum: R2Plus1D_18_Weights.KINETICS400_V1
+  pretraining_dataset: Kinetics-400
+  feature_strategy: classifier_removed_global_average_pool
+  feature_dim: 512
+  frames: 16
+  device: cuda
+  batch_autocast: false
+
+cache:
+  cache_id: r2plus1d18_k400_clip16_gap_fp32_v1
+  feature_dtype: float32
+  batch_size: 32
+  decode_workers: 4
+  one_file_per_sequence: true
+  atomic_sequence_writes: true
+  resume_completed_sequences: true
+  immutable_after_release: true

@@ -1,0 +1,61 @@
+schema_version: physbelief-t1-vjepa21-readiness-v1
+experiment_id: T1.2.4-A
+status: readiness_audit_only
+
+dataset:
+  name: EgoPressure
+  adapter: egopressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+
+task_protocol:
+  version: t1-temporal-protocol-v2
+  target_formula: mean(F_pub(t+H-W+1), ..., F_pub(t+H))
+  history_frames: 16
+  unit: published_N
+  natural_support_role: train_validation_primary
+  common_support_role: cross_task_sensitivity_only
+  calibration_model_selection_access: forbidden
+  tasks:
+    ref_h09_w09: {horizon_frames: 9, window_frames: 9}
+    h18_w09: {horizon_frames: 18, window_frames: 9}
+    h30_w09: {horizon_frames: 30, window_frames: 9}
+    h09_w01: {horizon_frames: 9, window_frames: 1}
+    h09_w03: {horizon_frames: 9, window_frames: 3}
+
+input:
+  modality: rgb_only
+  ordered_history_frames: 16
+  history_end_equals_observation_cutoff: true
+  future_rgb: forbidden
+  sensor_history: forbidden
+  target_as_input: forbidden
+  encoder_config: configs/features/vjepa21_vitb16_384_video.yaml
+
+model:
+  family: frozen_vjepa21_vitb16_pooled_gaussian
+  backbone_frozen: true
+  clip_shape: [3, 16, 384, 384]
+  token_shape: [4608, 768]
+  pooling: mean_all_spatiotemporal_tokens
+  pooled_feature_dimension: 768
+  head_hidden_dimensions: [256, 128]
+  head_dropout: 0.1
+  distribution: heteroscedastic_gaussian
+  minimum_standardized_scale: 0.001
+  target_standardization: per_task_fold_train_only_mean_std
+
+future_training:
+  folds: 7
+  seeds: [0, 1, 2]
+  planned_configurations: 105
+  optimizer: adamw
+  loss: constant_free_gaussian_nll
+  checkpoint_metric: validation_raw_crps
+  formal_training_allowed: false
+
+cache:
+  scope: unique_authorized_physical_clip
+  key: [participant, sequence, physical_observation_cutoff]
+  duplicate_by_fold_or_task: false
+  canonical_dtype: float32
+  full_cache_built: false

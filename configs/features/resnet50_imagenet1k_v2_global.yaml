@@ -1,0 +1,36 @@
+schema_version: physbelief-feature-cache-v1
+
+paths:
+  project_root: ../..
+  raw_data_root: ../Phy-data
+  preprocessed_root: 01_preprocessed
+  cache_root: artifacts/E1/e1-resnet50-static-v1/shared/feature_cache/resnet50_imagenet1k_v2_gap_fp32_v1
+
+dataset:
+  name: EgoPressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+
+encoder:
+  name: torchvision_resnet50_imagenet1k_v2
+  source_repository: https://github.com/pytorch/vision
+  source_revision: torchvision-0.26.0
+  weights_source: https://download.pytorch.org/models/resnet50-11ad3fa6.pth
+  weights_path: artifacts/external/weights/resnet50-11ad3fa6.pth
+  weights_sha256: 11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca
+  pretraining_dataset: ImageNet-1K
+  weights_enum: ResNet50_Weights.IMAGENET1K_V2
+  feature_strategy: final_global_average_pool_before_fc
+  feature_dim: 2048
+  device: cuda
+  batch_autocast: false
+  preprocess_workers: 8
+
+cache:
+  feature_dtype: float32
+  batch_size: 128
+  decode_workers: 8
+  one_file_per_sequence: true
+  atomic_sequence_writes: true
+  resume_completed_sequences: true
+  immutable_after_release: true
+

@@ -1,0 +1,40 @@
+schema_version: physbelief-feature-cache-v1
+
+paths:
+  project_root: ../..
+  raw_data_root: ../Phy-data
+  preprocessed_root: 01_preprocessed
+  cache_root: artifacts/E1/e1-protocol-v1/shared/feature_cache/dinov2_vits14_global
+
+dataset:
+  name: EgoPressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+
+encoder:
+  name: dinov2_vits14
+  source_repository: https://github.com/facebookresearch/dinov2.git
+  source_revision: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+  source_dir: artifacts/E1/shared/encoders/dinov2_vits14/source
+  weights_source: https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth
+  weights_path: artifacts/E1/shared/encoders/dinov2_vits14/weights/dinov2_vits14_pretrain.pth
+  weights_sha256: b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9
+  feature_strategy: global_normalized_cls_token
+  feature_dim: 384
+  device: cuda
+  batch_autocast: true
+  preprocess_workers: 8
+  resize_shorter_edge: 256
+  crop_size: 224
+
+cache:
+  feature_dtype: float16
+  batch_size: 64
+  decode_workers: 8
+  one_file_per_sequence: true
+  atomic_sequence_writes: true
+  resume_completed_sequences: true
+
+optional_spatial_strategy:
+  status: deferred_pending_global_feature_validation
+  rule: fixed label-free DINOv2 patch-token pooling only
+  forbidden_inputs: [pressure, depth, hand_pose, sensor_ground_truth, future_frames]

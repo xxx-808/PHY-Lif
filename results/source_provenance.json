@@ -1,0 +1,46 @@
+{
+  "description": "Non-sensitive content identifiers of original frozen release sources. Hashes do not prove this cleaned source has historical identity.",
+  "files": {
+    "e1_unified_comparison": {
+      "source_relative_path": "artifacts/E1/e1-videomae-vitb-video-release-v1/model_comparison.parquet",
+      "sha256": "298c7c2e67cd5304b50f7b2c7a2fcada8a14fe6a90754afd64b92567e0729577"
+    },
+    "e1_development_manifest": {
+      "source_relative_path": "artifacts/E1/e1-development-v1/release_manifest.json",
+      "sha256": "d4707103d7671117318b2ed2eabc603a4ac90f494a7c640371d2b1a07a857215"
+    },
+    "t1_consolidation_manifest": {
+      "source_relative_path": "artifacts/T1/t1-2-5-consolidation-crps-audit-v1/release_manifest.json",
+      "sha256": "fedae7bd5283bc5a4ccea1b76032db17c00ecf5252be8d8050fccb6e7d4e80f5"
+    },
+    "e2_aggregate_csv": {
+      "source_relative_path": "artifacts/E2/e2-reference-trajectory-release-v1/model_summary.csv",
+      "sha256": "9347cccd99cbd0ee4fc25a80189bcd06293c4dc623a9ec2b5ff1a663e59e02f5"
+    },
+    "e2_release_manifest": {
+      "source_relative_path": "artifacts/E2/e2-reference-trajectory-release-v1/release_manifest.json",
+      "sha256": "a0dd226829344b33aa0c705b04cf75408809659cabc5ccf55737b24ce476e0f9"
+    },
+    "e2_protocol_manifest": {
+      "source_relative_path": "artifacts/E2/e2-reference-trajectory-protocol-v1/release_manifest.json",
+      "sha256": "2d99ab1e99c6725adf8d55ac37210c90c1979c9f626c2caf6a01f1fb069246eb"
+    },
+    "e2_formal_config_original": {
+      "source_relative_path": "configs/experiments/e2_formal.yaml",
+      "sha256": "beec6226327f2e53e62927528802a8ded6eea68954bbf33fd720d234554a3462"
+    },
+    "resnet50_feature_config_original": {
+      "source_relative_path": "configs/features/resnet50_imagenet1k_v2_global.yaml",
+      "sha256": "359514d7960dab21277aa14d74808534ecad7c4589320a12808248bbb3d8176e"
+    },
+    "r2plus1d18_feature_config_original": {
+      "source_relative_path": "configs/features/r2plus1d18_kinetics400_v1_video.yaml",
+      "sha256": "b080f32c2480f6119d031539172c1dcffc02bcd77794f5b2db29ce7dc6e76bd9"
+    }
+  },
+  "original_e2_protocol_id": "e2_reference_trajectory_protocol_v1_frozen",
+  "original_e2_source_snapshot_hash": "207068c8e0acfd96eff3dcbc3675529bef5bcab9be7cad507d2e3816f22a558d",
+  "original_e2_configuration_hash": "18cd0e076da99c52d41a49ab0c15a3a373f3a165c033d3649b393f3efa75a147",
+  "historical_e1_repository_commit": null,
+  "historical_e1_repository_commit_status": "unavailable"
+}

@@ -1,0 +1,41 @@
+# Existing E1 representations; no encoder is instantiated by E2 training.
+resnet50:
+  reader: frame
+  dimension: 2048
+  e1_config: configs/experiments/e1_resnet50_static.yaml
+  cache: artifacts/E1/e1-resnet50-static-v1/shared/feature_cache/resnet50_imagenet1k_v2_gap_fp32_v1
+dinov2:
+  reader: frame
+  dimension: 384
+  e1_config: configs/experiments/e1.yaml
+  cache: artifacts/E1/e1-protocol-v1/shared/feature_cache/dinov2_vits14_global
+r2plus1d18:
+  reader: clip
+  dimension: 512
+  e1_config: configs/experiments/e1_r2plus1d18_video.yaml
+  cache: artifacts/E1/e1-r2plus1d18-video-v1/shared/feature_cache/r2plus1d18_k400_clip16_gap_fp32_v1
+tsm_resnet50:
+  reader: clip
+  dimension: 2048
+  e1_config: configs/experiments/e1_tsm_resnet50_video.yaml
+  cache: artifacts/E1/e1-tsm-resnet50-video-v1/shared/feature_cache/tsm_resnet50_k400_segment16_shift8_blockres_avg_fp32_v1
+slowfast_r50:
+  reader: clip
+  dimension: 2304
+  e1_config: configs/experiments/e1_slowfast_r50_video.yaml
+  cache: artifacts/E1/e1-slowfast-r50-video-v1/shared/feature_cache/slowfast_r50_k400_fast16_slow4_gap_fp32_v1
+mvit_v2_s:
+  reader: clip
+  dimension: 768
+  e1_config: configs/experiments/e1_mvit_v2_s_video.yaml
+  cache: artifacts/E1/e1-mvit-v2-s-video-v1/shared/feature_cache/mvit_v2_s_k400_clip16_cls_fp32_v1
+videomae:
+  reader: clip
+  dimension: 768
+  e1_config: configs/experiments/e1_videomae_vitb_video.yaml
+  cache: artifacts/E1/e1-videomae-vitb-video-v1/shared/feature_cache/videomae_vitb_k400_clip16_mean_fp32_v1
+vjepa21:
+  reader: clip
+  dimension: 768
+  e1_config: configs/experiments/t1_2_4b/ref_h09_w09.yaml
+  cache: artifacts/T1/shared/feature_cache/vjepa21_vitb384_clip16_meanpool_fp32_v1

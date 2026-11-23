@@ -1,0 +1,53 @@
+schema_version: physbelief-video-feature-cache-v1
+
+dataset:
+  name: EgoPressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+
+encoder:
+  name: vjepa2_1_vit_base_384
+  source_repository: https://github.com/facebookresearch/vjepa2.git
+  source_revision: 204698b45b3712590f06245fbfba32d3be539812
+  source_dir: artifacts/T1/shared/encoders/vjepa21_vitb16_384/source
+  weights_source: https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitb_dist_vitG_384.pt
+  weights_path: artifacts/T1/shared/encoders/vjepa21_vitb16_384/weights/vjepa2_1_vitb_dist_vitG_384.pt
+  weights_sha256: 848a77c33cc9e6649ed2119c9bea1e2c569bcdab9539ff3e7c02ccc2959ddf4d
+  license_id: MIT with three Apache-2.0 utility files
+  architecture: ViT-B/16 video encoder
+  frames: 16
+  resolution: 384
+  patch_size: 16
+  tubelet_size: 2
+  feature_dim: 768
+  token_shape: [4608, 768]
+  pooling: mean_all_spatiotemporal_tokens
+  device: cuda
+  autocast_dtype: bfloat16
+  preprocessing:
+    version: vjepa21-official-eval-384-center-crop-v1
+    input: ordered_rgb_uint8_hwc_frames
+    resize_short_side: 438
+    interpolation: bilinear
+    center_crop: [384, 384]
+    output_shape: [3, 16, 384, 384]
+    input_scale: uint8_to_float32_div_255
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+cache:
+  key: [participant, sequence, physical_observation_cutoff]
+  ordered_frame_identity_required: true
+  history_frames: 16
+  feature_dtype: float32
+  one_feature_per_unique_physical_cutoff: true
+  fold_expansion_forbidden: true
+  task_duplication_forbidden: true
+  atomic_writes: true
+  full_cache_status: not_built_in_readiness_stage
+  fp32_acceptance:
+    exact_tensor_equality_required: true
+  fp16_candidate_acceptance:
+    cosine_min: 0.99999
+    relative_l2_max: 0.005
+    max_absolute_error_max: 0.02
+    mean_absolute_error_max: 0.005

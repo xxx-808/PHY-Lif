@@ -1,0 +1,45 @@
+schema_version: physbelief-feature-encoder-v1
+encoder:
+  name: official_pytorchvideo_slowfast_r50
+  source_repository: https://github.com/facebookresearch/pytorchvideo
+  source_revision: 2ac6ed361309cb25144636ad82dd8bd6a4970e0c
+  source_path: artifacts/E1/shared/encoders/slowfast_r50/source
+  source_tree_sha256: 2402a950118924db5ea36cb1e57fb96688712c9bd1e89f5968c9d3d4eba7db5b
+  source_files_sha256:
+    pytorchvideo/models/slowfast.py: ad6fb98d1939e291708ba28c6ebfa211c9f3ba78222907cb9e2ce945813ad185
+    pytorchvideo/models/hub/slowfast.py: 350dd97fe64466cb54109f2d2175c305432186a494249c08944752a7d1853052
+    pytorchvideo/models/net.py: 571adf8a1125857c88f6b499899b2a8deb39a0570d93be0710a99125ca861d3c
+    pytorchvideo/models/head.py: 52d13b0f3c8511f828c6587c73372f218618b0a480de97d288d32fe8a451956b
+    LICENSE: eb2e7c520ac305e46ca8345c4efa1f77669a77779fd6f53acd3a9616f2144518
+  weights_source: https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOWFAST_8x8_R50.pyth
+  weights_path: artifacts/E1/shared/encoders/slowfast_r50/weights/SLOWFAST_8x8_R50.pyth
+  weights_sha256: 454f39e1c1f985df2bee2aa27887ed53ff56e74ed8b8cca11203a1a1264d7cc2
+  architecture: slowfast_r50_8x8
+  pretraining: Kinetics-400
+  modality: RGB
+  fast_frames: 16
+  slow_frames: 4
+  slow_indices: [0, 5, 10, 15]
+  alpha: 4
+  beta_inverse: 8
+  lateral_fusion: pretrained_fast_to_slow
+  device: cuda
+  batch_autocast: true
+preprocessing:
+  color: RGB
+  value_range: [0.0, 1.0]
+  resize_short_side: 256
+  resize_interpolation: bilinear
+  resize_antialias: true
+  center_crop: [256, 256]
+  mean: [0.45, 0.45, 0.45]
+  std: [0.225, 0.225, 0.225]
+  clip_spatial_transform: deterministic_shared
+output:
+  selection: final_slow_and_fast_pathways_before_classification
+  pooling: independent_adaptive_avg_pool3d_1x1x1_then_concatenate
+  slow_dimension: 2048
+  fast_dimension: 256
+  dimension: 2304
+  dtype: float32
+

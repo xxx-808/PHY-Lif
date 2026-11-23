@@ -1,0 +1,67 @@
+schema_version: physbelief-experiment-v1
+experiment_id: E1
+status: e1_4b_gmm_protocol_v1_frozen
+dataset:
+  name: EgoPressure
+  adapter: egopressure
+  version: cea37de99be44078f0e4b9796fd6f614d9110dc2
+task:
+  kind: future_mean_load
+  history_frames: 16
+  horizon_frames: 9
+  window_frames: 9
+  unit: published_N
+input:
+  manifest: forecast
+  prediction_source: null
+  feature_cache: artifacts/E1/e1-protocol-v1/shared/feature_cache/dinov2_vits14_global
+  gaussian_reference_root: artifacts/E1/e1-protocol-v1/models/temporal_gru
+model:
+  interface: probabilistic_regressor
+  family: temporal_gru_gmm
+  distribution: gaussian_mixture
+  components: 3
+  target_standardization: train_only_mean_std
+  minimum_standardized_scale: 0.001
+  temporal_gru:
+    hidden_dimension: 256
+    layers: 2
+    dropout: 0.1
+    head_hidden_dimension: 128
+evaluation:
+  evaluator: probabilistic_regression
+  primary_metric: crps
+  point_prediction: median
+  intervals: [0.5, 0.8, 0.9]
+  aggregation: episode_macro_then_participant_fold_macro
+  load_groups: [exact_zero, positive_le_1N, above_1N]
+  diagnostics:
+    - mixture_entropy
+    - effective_components
+    - dominant_weight
+    - component_scales
+    - negative_mass
+calibration:
+  method: none
+  rationale: raw_primary_after_e1_3_dispersion_failure
+  calibration_split_use: raw_diagnostic_only
+training:
+  optimizer: adamw
+  loss: gaussian_mixture_nll
+  batch_size: 512
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  max_epochs: 25
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+  gradient_clip_norm: 1.0
+  checkpoint_metric: validation_crps
+  dense_window_weighting: uniform
+folds:
+  protocol: rotating_participant_independent_v1
+  train: train
+  validation: validation
+  calibration: calibration
+run:
+  seeds: [0, 1, 2]
+  artifact_root: artifacts/E1/e1-4b-gmm-v1
