@@ -28,6 +28,7 @@ from physbelief.models.visual import gaussian_nll
 from .batches import TargetStandardizer
 from .calibration import GaussianDispersionCalibrator
 from .e1_visual import _set_seed, _write_json
+from .selection import checkpoint_aggregation, episode_macro_mean
 
 
 @dataclass(frozen=True)
@@ -363,6 +364,10 @@ class E1BaselineTrainer:
         best_crps = float("inf")
         stale = 0
         history = []
+        selection_aggregation = checkpoint_aggregation(self.protocol.training)
+        validation_targets = _targets(validation)
+        validation_participants = validation["participant"].to_pylist()
+        validation_sequences = validation["sequence"].to_pylist()
 
         def predict(features: np.ndarray) -> NormalDistribution:
             locations = []
@@ -395,21 +400,26 @@ class E1BaselineTrainer:
                 torch.nn.utils.clip_grad_norm_(
                     model.parameters(),
                     float(self.protocol.training["gradient_clip_norm"]),
+                    error_if_nonfinite=True,
                 )
                 optimizer.step()
                 loss_sum += float(loss.detach()) * targets.numel()
                 seen += int(targets.numel())
             validation_prediction = predict(validation_x)
-            crps = float(
-                self.evaluator.evaluate(validation_prediction, _targets(validation)).metrics[
-                    "crps"
-                ]
+            # Identical to the evaluator's "crps": np.mean over per-window scores.
+            validation_rows = validation_prediction.crps(validation_targets)
+            micro_crps = float(np.mean(validation_rows))
+            episode_crps = episode_macro_mean(
+                validation_rows, validation_participants, validation_sequences
             )
+            crps = micro_crps if selection_aggregation == "window_micro" else episode_crps
             history.append(
                 {
                     "epoch": epoch,
                     "train_constant_free_nll": loss_sum / seen,
-                    "crps": crps,
+                    "crps": micro_crps,
+                    "validation_episode_macro_crps": episode_crps,
+                    "checkpoint_aggregation": selection_aggregation,
                 }
             )
             if crps < best_crps - float(

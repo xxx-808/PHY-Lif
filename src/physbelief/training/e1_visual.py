@@ -32,6 +32,7 @@ from physbelief.models.visual import (
 from .batches import TargetStandardizer
 from .calibration import GaussianDispersionCalibrator
 from .forecast_data import ForecastFeatureDataset, FrameFeatureStore
+from .selection import checkpoint_aggregation, episode_macro_mean
 
 VisualModelName = Literal["static_rgb", "temporal_gru", "video_pooled"]
 
@@ -206,7 +207,7 @@ class E1VisualTrainer:
         calibrated: bool,
         calibration_id: str | None,
     ) -> pa.Table:
-        targets = dataset.targets[order].astype(np.float64)
+        targets = dataset.targets_N[order]
         crps = predictions.crps(targets)
         nll = -predictions.log_prob(targets)
         negative_mass = predictions.cdf(0.0)
@@ -291,6 +292,7 @@ class E1VisualTrainer:
         min_delta = float(training_config["early_stopping_min_delta"])
         weight_decay = float(training_config["weight_decay"])
         gradient_clip = float(training_config["gradient_clip_norm"])
+        selection_aggregation = checkpoint_aggregation(training_config)
         model = self._model(model_name).to(self.device)
         optimizer = torch.optim.AdamW(
             model.parameters(), lr=learning_rate, weight_decay=weight_decay
@@ -361,6 +363,12 @@ class E1VisualTrainer:
                 gradients_finite = all(
                     bool(torch.isfinite(gradient).all()) for gradient in gradients
                 )
+                if not gradients_finite and not scaler.is_enabled():
+                    # Without GradScaler, scaler.step() is a plain optimizer.step()
+                    # and would write non-finite gradients into the parameters.
+                    raise RuntimeError(
+                        "non-finite gradient without GradScaler; refusing to update parameters"
+                    )
                 if not gradients_finite:
                     nonfinite_gradient_count += 1
                     skipped_nonfinite_gradient_steps += 1
@@ -420,11 +428,20 @@ class E1VisualTrainer:
                 standardizer,
                 batch_size=batch_size,
             )
-            validation_targets = validation_dataset.targets[validation_order]
+            validation_targets = validation_dataset.targets_N[validation_order]
             validation_metrics = self.evaluator.evaluate(
                 validation_predictions, validation_targets
             ).metrics
-            validation_crps = float(validation_metrics["crps"])
+            validation_episode_macro_crps = episode_macro_mean(
+                validation_predictions.crps(validation_targets),
+                [validation_dataset.participants[int(i)] for i in validation_order],
+                [validation_dataset.sequences[int(i)] for i in validation_order],
+            )
+            validation_crps = (
+                float(validation_metrics["crps"])
+                if selection_aggregation == "window_micro"
+                else validation_episode_macro_crps
+            )
             history.append(
                 {
                     "epoch": epoch,
@@ -438,6 +455,8 @@ class E1VisualTrainer:
                     "grad_scaler_scale_start": epoch_initial_scale,
                     "grad_scaler_scale_end": float(scaler.get_scale()),
                     "validation": dict(validation_metrics),
+                    "validation_episode_macro_crps": validation_episode_macro_crps,
+                    "checkpoint_aggregation": selection_aggregation,
                 }
             )
             if validation_crps < best_crps - min_delta:
@@ -493,7 +512,7 @@ class E1VisualTrainer:
         use_dispersion = self.protocol.calibration.get("method") == "gaussian_dispersion_scaling"
         if use_dispersion:
             calibrator = GaussianDispersionCalibrator().fit(
-                raw_calibration, calibration_dataset.targets[calibration_order]
+                raw_calibration, calibration_dataset.targets_N[calibration_order]
             )
             calibration_id = f"{model_id}-dispersion-v1"
             calibrated_validation = calibrator.apply(raw_validation)
@@ -503,10 +522,10 @@ class E1VisualTrainer:
             calibrated_validation = raw_validation
             calibration_factor = 1.0
         raw_metrics = self.evaluator.evaluate(
-            raw_validation, validation_dataset.targets[validation_order]
+            raw_validation, validation_dataset.targets_N[validation_order]
         )
         calibrated_metrics = self.evaluator.evaluate(
-            calibrated_validation, validation_dataset.targets[validation_order]
+            calibrated_validation, validation_dataset.targets_N[validation_order]
         )
         raw_table = self._prediction_table(
             validation_dataset,
@@ -593,7 +612,7 @@ class E1VisualTrainer:
                 )
                 diagnostics[f"temporal_{transform}"] = dict(
                     self.evaluator.evaluate(
-                        transformed, validation_dataset.targets[transformed_order]
+                        transformed, validation_dataset.targets_N[transformed_order]
                     ).metrics
                 )
         _write_json(artifact_dir / "training_history.json", {"epochs": history})
@@ -609,6 +628,7 @@ class E1VisualTrainer:
                 "epochs_completed": len(history),
                 "stop_reason": stop_reason,
                 "selection_metric": "validation_crps",
+                "selection_aggregation": selection_aggregation,
                 "calibration_was_used_for_selection": False,
             },
         )

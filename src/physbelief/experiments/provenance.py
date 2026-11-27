@@ -48,10 +48,23 @@ def _file_record(path: Path, root: Path) -> dict[str, Any]:
     }
 
 
+LOCAL_CONFIG_SUFFIXES = (".local.yaml", ".local.yml")
+
+
+def _is_private_local_config(path: Path, root: Path) -> bool:
+    """Machine-specific configs (git-ignored) must not change the source identity."""
+    relative = path.relative_to(root).as_posix()
+    return relative.startswith("configs/local/") or path.name.endswith(LOCAL_CONFIG_SUFFIXES)
+
+
 def _source_paths(root: Path) -> list[Path]:
     paths: set[Path] = set()
     for pattern in ("src/**/*.py", "configs/**/*.yaml", "configs/**/*.yml"):
-        paths.update(path for path in root.glob(pattern) if path.is_file())
+        paths.update(
+            path
+            for path in root.glob(pattern)
+            if path.is_file() and not _is_private_local_config(path, root)
+        )
     for path in (root / "pyproject.toml",):
         if path.is_file():
             paths.add(path)

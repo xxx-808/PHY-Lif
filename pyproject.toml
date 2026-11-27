@@ -12,6 +12,7 @@ dependencies = [
   "Pillow>=9",
   "pyarrow>=12",
   "PyYAML>=6",
+  "scipy>=1.10",
 ]
 
 [project.scripts]

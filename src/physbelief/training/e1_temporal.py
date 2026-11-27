@@ -175,7 +175,7 @@ class E1TemporalTrainer:
         model_id: str,
         fold_id: str,
     ) -> pa.Table:
-        targets = dataset.targets[order].astype(np.float64)
+        targets = dataset.targets_N[order]
         crps = predictions.crps(targets)
         nll = -predictions.log_prob(targets)
         negative_mass = predictions.cdf(0.0)
@@ -344,7 +344,7 @@ class E1TemporalTrainer:
                 batch_size=batch_size,
                 autocast_dtype=autocast_dtype,
             )
-            crps = float(prediction.crps(validation.targets[order]).mean())
+            crps = float(prediction.crps(validation.targets_N[order]).mean())
             history.append(
                 {
                     "epoch": epoch,
@@ -415,10 +415,10 @@ class E1TemporalTrainer:
             autocast_dtype=autocast_dtype,
         )
         validation_metrics = self.evaluator.evaluate(
-            raw_validation, validation.targets[validation_order]
+            raw_validation, validation.targets_N[validation_order]
         )
         calibration_metrics = self.evaluator.evaluate(
-            raw_calibration, calibration.targets[calibration_order]
+            raw_calibration, calibration.targets_N[calibration_order]
         )
         pq.write_table(
             self._prediction_table(
@@ -460,7 +460,7 @@ class E1TemporalTrainer:
             )
             diagnostics[f"temporal_{transform}"] = dict(
                 self.evaluator.evaluate(
-                    transformed, validation.targets[transformed_order]
+                    transformed, validation.targets_N[transformed_order]
                 ).metrics
             )
         if model_name == "visual_rkn":

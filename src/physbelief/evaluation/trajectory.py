@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-from collections import OrderedDict
 
 import numpy as np
 
@@ -33,44 +32,37 @@ class TrajectoryEvaluator:
         if sampling not in {"shared_bank", "physical_cutoff_independent"}:
             raise ValueError("unknown sampling protocol")
         self.sampling = sampling
-        self._cached_keys = None
-        self._banks = None
-        self._bank_cache = OrderedDict()
         generator = np.random.Generator(np.random.PCG64(seed))
         self.z = generator.standard_normal((2, draws, 9))
 
-    def _sample_banks(self, sample_keys):
-        if sample_keys is None:
-            raise ValueError("independent sampling requires stable physical cutoff keys")
-        keys = tuple(sample_keys)
-        if len(set(keys)) != len(keys):
-            raise ValueError("duplicate physical sample keys")
-        if keys == self._cached_keys:
-            return self._banks
-        if keys in self._bank_cache:
-            self._banks = self._bank_cache.pop(keys)
-            self._bank_cache[keys] = self._banks
-            self._cached_keys = keys
-            return self._banks
-        self._banks = None
-        limit = 2 if self.draws <= 1024 else 1
-        while len(self._bank_cache) >= limit:
-            self._bank_cache.popitem(last=False)
+    def _key_bank(self, keys):
+        """Independent [2, len(keys), draws, 9] banks, one PCG64 stream per physical cutoff.
+
+        Each key's stream depends only on (seed, key), so generating per batch gives
+        exactly the same numbers as generating the whole split at once, while host
+        and GPU memory stay bounded by the evaluation batch.
+        """
         values = np.empty((2, len(keys), self.draws, 9), dtype=np.float64)
         for i, key in enumerate(keys):
             entropy = int.from_bytes(hashlib.sha256(f"{self.seed}:{key}".encode()).digest()[:16], "little")
             values[:, i] = np.random.Generator(np.random.PCG64(entropy)).standard_normal((2, self.draws, 9))
-        if str(self.device).startswith("cuda"):
-            import torch
-            values = torch.as_tensor(values, dtype=torch.float64, device=self.device)
-        self._banks, self._cached_keys = values, keys
-        self._bank_cache[keys] = values
         return values
+
+    def _checked_keys(self, sample_keys, rows):
+        if sample_keys is None:
+            raise ValueError("independent sampling requires stable physical cutoff keys")
+        keys = list(sample_keys)
+        if len(keys) != rows:
+            raise ValueError("physical sample keys must align with predictions")
+        if len(set(keys)) != len(keys):
+            raise ValueError("duplicate physical sample keys")
+        return keys
 
     def energy_score(self, mean, lower, targets, sample_keys=None):
         """Same iid paired-bank estimator; optional binary64 CUDA acceleration."""
         output = []
-        banks = self._sample_banks(sample_keys) if self.sampling == "physical_cutoff_independent" else None
+        independent = self.sampling == "physical_cutoff_independent"
+        keys = self._checked_keys(sample_keys, len(mean)) if independent else None
         if str(self.device).startswith("cuda"):
             import torch
             with torch.inference_mode():
@@ -78,11 +70,12 @@ class TrajectoryEvaluator:
                 for start in range(0, len(mean), self.batch_size):
                     mu, chol, y = [torch.as_tensor(x[start:start + self.batch_size],
                         dtype=torch.float64, device=self.device) for x in (mean, lower, targets)]
-                    if banks is None:
+                    if not independent:
                         a = torch.einsum("bij,mj->bmi", chol, z[0])
                         b = torch.einsum("bij,mj->bmi", chol, z[0] - z[1])
                     else:
-                        selected = banks[:, start:start + len(mu)]
+                        selected = torch.as_tensor(self._key_bank(keys[start:start + len(mu)]),
+                                                   dtype=torch.float64, device=self.device)
                         a = torch.einsum("bij,bmj->bmi", chol, selected[0])
                         b = torch.einsum("bij,bmj->bmi", chol, selected[0] - selected[1])
                     values = torch.linalg.vector_norm(a + mu[:, None] - y[:, None], dim=-1).mean(1)
@@ -91,11 +84,11 @@ class TrajectoryEvaluator:
         else:
             for start in range(0, len(mean), self.batch_size):
                 mu, chol, y = [x[start:start + self.batch_size] for x in (mean, lower, targets)]
-                if banks is None:
+                if not independent:
                     a = np.einsum("bij,mj->bmi", chol, self.z[0], optimize=False)
                     b = np.einsum("bij,mj->bmi", chol, self.z[0] - self.z[1], optimize=False)
                 else:
-                    selected = banks[:, start:start + len(mu)]
+                    selected = self._key_bank(keys[start:start + len(mu)])
                     a = np.einsum("bij,bmj->bmi", chol, selected[0], optimize=False)
                     b = np.einsum("bij,bmj->bmi", chol, selected[0] - selected[1], optimize=False)
                 es = np.linalg.norm(a + mu[:, None] - y[:, None], axis=-1).mean(1)

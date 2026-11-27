@@ -40,6 +40,30 @@ def verify_protocol(root):
     return protocol
 
 
+def _failure_stamp():
+    return f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-pid{os.getpid()}"
+
+
+def quarantine_incomplete_run(root, protocol, directory, name, fold, seed, *, stamp=None):
+    """Move a Run directory without run.json out of models/ and return its new path.
+
+    run.json is written last, so its absence marks an interrupted or failed Run.
+    The partial artifacts are retained (never deleted) under failed_runs/, which
+    build() does not scan, so a rerun can start from a clean Run directory.
+    Assumes one worker per model (as run_all launches), so no other process is
+    writing this Run directory.
+    """
+    directory = Path(directory)
+    if not directory.exists() or (directory / "run.json").exists():
+        return None
+    stamp = stamp or _failure_stamp()
+    target = (root / protocol.run["artifact_root"] / "failed_runs" / name / fold
+              / f"seed_{seed}-{stamp}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    directory.rename(target)
+    return target
+
+
 def worker(root, model, device):
     protocol = verify_protocol(root)
     torch.set_num_threads(2)
@@ -56,14 +80,27 @@ def worker(root, model, device):
                 if errors or result["integration_only"] or run["reproducibility"]["configuration"]["canonical_hash"] != protocol.config_hash:
                     raise RuntimeError("existing formal Run is not intact/matched")
             else:
+                moved = quarantine_incomplete_run(root, protocol, directory, name, fold, seed)
+                if moved is not None:
+                    print(json.dumps({"quarantined_incomplete_run": str(moved)}), flush=True)
                 result = trainer.fit(name, fold, seed, integration=False)
             print(json.dumps({"completed": [name, fold, seed], "best_epoch": result["best_epoch"]}), flush=True)
         except Exception as error:  # noqa: BLE001 -- retain and report every failed Run.
+            stamp = _failure_stamp()
+            failure_traceback = traceback.format_exc()
+            try:
+                moved, quarantine_error = quarantine_incomplete_run(
+                    root, protocol, directory, name, fold, seed, stamp=stamp), None
+            except OSError as move_error:
+                moved, quarantine_error = None, repr(move_error)
             failure = {"model": name, "fold": fold, "seed": seed, "error": str(error),
-                       "traceback": traceback.format_exc(), "directory": str(directory)}
+                       "traceback": failure_traceback, "directory": str(directory),
+                       "retained_partial_artifacts": None if moved is None else str(moved),
+                       "quarantine_error": quarantine_error}
             failures.append(failure)
-            directory.mkdir(parents=True, exist_ok=True)
-            _write_json(directory / "failure.json", failure)
+            # Never write into models/: a failure record there would block every rerun.
+            _write_json(root / protocol.run["artifact_root"] / "failures" / name / fold
+                        / f"seed_{seed}-{stamp}.json", failure)
             print(json.dumps({"failed": failure}), flush=True)
     _write_json(root / protocol.run["artifact_root"] / f"worker_{model}.json",
                 {"model": model, "expected": len(matrix([model])), "failures": failures})

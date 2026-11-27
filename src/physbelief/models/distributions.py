@@ -4,59 +4,28 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from math import erf, erfc, pi, sqrt
+from math import erf, pi, sqrt
 from statistics import NormalDist
 
 import numpy as np
 import numpy.typing as npt
+from scipy.special import ndtr
 
 FloatArray = npt.NDArray[np.float64]
 
 
 def _normal_cdf_array(values: FloatArray) -> FloatArray:
-    """Normal CDF with fast central values and accurate representable tails."""
-    values = np.asarray(values, dtype=np.float64)
-    absolute = np.abs(values) / sqrt(2.0)
-    t = 1.0 / (1.0 + 0.3275911 * absolute)
-    polynomial = (
-        (
-            (
-                (1.061405429 * t - 1.453152027) * t
-                + 1.421413741
-            )
-            * t
-            - 0.284496736
-        )
-        * t
-        + 0.254829592
-    ) * t
-    erf_approximation = 1.0 - polynomial * np.exp(-np.square(absolute))
-    erf_approximation = np.copysign(erf_approximation, values)
-    output = 0.5 * (1.0 + erf_approximation)
-    # The polynomial approximation is fast for the bulk metrics but loses the
-    # very small tail probabilities needed by adaptive extreme quantiles.
-    tail = np.abs(values) > 5.0
-    if np.any(tail):
-        output[tail] = np.fromiter(
-            (0.5 * erfc(-float(value) / sqrt(2.0)) for value in values[tail]),
-            dtype=np.float64,
-            count=int(np.count_nonzero(tail)),
-        )
-    return output
+    """Standard normal CDF to binary64 accuracy.
+
+    The earlier Abramowitz-Stegun 7.1.26 polynomial had ~7e-8 absolute error
+    for |x| <= 5, which produced the T1.2.5 GMM CRPS tolerance failures.
+    """
+    return ndtr(np.asarray(values, dtype=np.float64))
 
 
 def _normal_survival_array(values: FloatArray) -> FloatArray:
     """Normal survival function without cancellation in the positive tail."""
-    values = np.asarray(values, dtype=np.float64)
-    output = 1.0 - _normal_cdf_array(values)
-    tail = values > 5.0
-    if np.any(tail):
-        output[tail] = np.fromiter(
-            (0.5 * erfc(float(value) / sqrt(2.0)) for value in values[tail]),
-            dtype=np.float64,
-            count=int(np.count_nonzero(tail)),
-        )
-    return output
+    return ndtr(-np.asarray(values, dtype=np.float64))
 
 
 def _gaussian_absolute_expectation(offset: FloatArray, scale: FloatArray) -> FloatArray:

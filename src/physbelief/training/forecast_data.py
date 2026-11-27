@@ -178,7 +178,10 @@ class ForecastFeatureDataset:
         self.cutoffs = np.asarray(self.table["cutoff_frame"], dtype=np.int64)
         self.target_starts = np.asarray(self.table["target_start_frame"], dtype=np.int64)
         self.target_ends = np.asarray(self.table["target_end_frame"], dtype=np.int64)
+        # float32 targets feed optimization exactly as in the frozen protocols;
+        # float64 targets are the authoritative labels used for scoring/export.
         self.targets = np.asarray(self.table["target_force_N"], dtype=np.float32)
+        self.targets_N = np.asarray(self.table["target_force_N"], dtype=np.float64)
         if np.any(self.ends != self.cutoffs):
             raise ValueError("forecast history does not end at cutoff")
         if np.any(self.ends - self.starts + 1 != 16):
@@ -209,7 +212,7 @@ class ForecastFeatureDataset:
             "cutoff_frame": int(self.cutoffs[index]),
             "target_start_frame": int(self.target_starts[index]),
             "target_end_frame": int(self.target_ends[index]),
-            "target_force_N": float(self.targets[index]),
+            "target_force_N": float(self.targets_N[index]),
         }
         for name in (
             "source_id",

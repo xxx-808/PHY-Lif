@@ -163,7 +163,7 @@ class E1GMMTrainer:
         model_id: str,
         fold_id: str,
     ) -> pa.Table:
-        targets = dataset.targets[order].astype(np.float64)
+        targets = dataset.targets_N[order]
         crps = predictions.crps(targets)
         nll = -predictions.log_prob(targets)
         median = predictions.median
@@ -394,7 +394,7 @@ class E1GMMTrainer:
             validation_prediction, validation_order = self._predict(
                 model, validation_dataset, standardizer
             )
-            validation_target = validation_dataset.targets[validation_order]
+            validation_target = validation_dataset.targets_N[validation_order]
             validation_crps = float(validation_prediction.crps(validation_target).mean())
             history.append(
                 {
@@ -473,10 +473,10 @@ class E1GMMTrainer:
             restored, calibration_dataset, standardizer
         )
         validation_metrics = self.evaluator.evaluate(
-            validation_prediction, validation_dataset.targets[validation_order]
+            validation_prediction, validation_dataset.targets_N[validation_order]
         )
         calibration_metrics = self.evaluator.evaluate(
-            calibration_prediction, calibration_dataset.targets[calibration_order]
+            calibration_prediction, calibration_dataset.targets_N[calibration_order]
         )
         pq.write_table(
             self._prediction_table(
